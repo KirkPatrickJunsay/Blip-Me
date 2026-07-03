@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BlipMe.App.ViewModels"
+             x:Class="BlipMe.App.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Notifications">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,24" Spacing="16">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="NOTIFY ME WHEN" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="0,12" ColumnSpacing="12">
+                        <Ellipse Fill="{StaticResource Info}" WidthRequest="10" HeightRequest="10" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Working" FontFamily="OpenSansSemibold" />
+                            <Label Text="Claude started a task" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="2" IsToggled="{Binding NotifyBusy}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="0,12" ColumnSpacing="12">
+                        <Ellipse Fill="{StaticResource Warn}" WidthRequest="10" HeightRequest="10" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Needs you" FontFamily="OpenSansSemibold" />
+                            <Label Text="Waiting for input or permission" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="2" IsToggled="{Binding NotifyWaiting}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="0,12" ColumnSpacing="12">
+                        <Ellipse Fill="{StaticResource Success}" WidthRequest="10" HeightRequest="10" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Done" FontFamily="OpenSansSemibold" />
+                            <Label Text="Task finished" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="2" IsToggled="{Binding NotifyDone}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="FEEDBACK" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
+
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="Vibrate" FontFamily="OpenSansSemibold" />
+                            <Label Text="Distinct buzz per state (gentle done, insistent needs-you)" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" IsToggled="{Binding HapticsEnabled}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="Sound" FontFamily="OpenSansSemibold" />
+                            <Label Text="Play a sound on done and needs-you" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" IsToggled="{Binding SoundEnabled}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="ALERTS &amp; SCHEDULE" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
+
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="Repeat &quot;Needs you&quot;" FontFamily="OpenSansSemibold" />
+                            <Label Text="Re-alert until you open the app" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" IsToggled="{Binding EscalateWaiting}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="Quiet hours" FontFamily="OpenSansSemibold" />
+                            <Label Text="Mute sound &amp; vibration overnight" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="1" IsToggled="{Binding QuietHoursEnabled}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="0" IsVisible="{Binding QuietHoursEnabled}">
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,10">
+                            <Label Text="From" VerticalOptions="Center" TextColor="{StaticResource TextSecondary}" />
+                            <TimePicker Grid.Column="1" Time="{Binding QuietStart}" TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,10">
+                            <Label Text="To" VerticalOptions="Center" TextColor="{StaticResource TextSecondary}" />
+                            <TimePicker Grid.Column="1" Time="{Binding QuietEnd}" TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,10">
+                            <Label Text="Let &quot;Needs you&quot; through" VerticalOptions="Center" TextColor="{StaticResource TextSecondary}" />
+                            <Switch Grid.Column="1" IsToggled="{Binding QuietAllowUrgent}" VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="RELIABILITY" Style="{StaticResource SectionTitle}" />
+                    <Label Text="{Binding BatteryStatusText}" Style="{StaticResource Caption}" />
+                    <Button Text="Allow background activity"
+                            Command="{Binding RequestBatteryExemptionCommand}"
+                            IsVisible="{Binding BatteryExemptionNeeded}"
+                            Style="{StaticResource PrimaryButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

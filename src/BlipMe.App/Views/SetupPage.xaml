@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BlipMe.App.ViewModels"
+             x:Class="BlipMe.App.Views.SetupPage"
+             x:DataType="vm:SetupViewModel"
+             Title="Connection">
+    <ScrollView>
+        <VerticalStackLayout Padding="16,12,16,24" Spacing="16">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="MQTT BROKER" Style="{StaticResource SectionTitle}" />
+                    <Label Text="Where your Claude hooks publish status. Defaults to your Mac's broker."
+                           Style="{StaticResource Caption}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Host" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry Text="{Binding MqttHost}" Keyboard="Url" Style="{StaticResource FieldEntry}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Port" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry Text="{Binding MqttPort}" Keyboard="Numeric" Style="{StaticResource FieldEntry}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Topic" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry Text="{Binding MqttTopic}" Style="{StaticResource FieldEntry}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button Text="Save" Command="{Binding SaveCommand}"
+                            Style="{StaticResource PrimaryButton}" Margin="0,6,0,0" />
+                    <Label Text="{Binding SavedMessage}" TextColor="{StaticResource Success}"
+                           FontSize="13" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Show setup guide"
+                    BackgroundColor="Transparent" TextColor="{StaticResource BrandSoft}"
+                    Clicked="OnShowGuideClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BlipMe.App/BlipMe.App.csproj" />
+    <Project Path="src/BlipMe.Shared/BlipMe.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BlipMe.Shared.Tests/BlipMe.Shared.Tests.csproj" />
+  </Folder>
+</Solution>

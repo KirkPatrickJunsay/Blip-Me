@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BlipMe.App.ViewModels"
+             x:Class="BlipMe.App.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             Title="Blip Me">
+    <Grid Padding="16,12,16,16" RowDefinitions="*,Auto,Auto" RowSpacing="14">
+
+        <!-- ===== Hero: animated scene (fills available height) ===== -->
+        <Border Grid.Row="0" Style="{StaticResource HeroCard}" VerticalOptions="Fill">
+            <Grid x:Name="Scene" MinimumHeightRequest="420" IsClippedToBounds="True">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#161033" Offset="0.0" />
+                        <GradientStop Color="#0B0A18" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <AbsoluteLayout x:Name="StarLayer" />
+
+                <Image x:Name="Planet" Source="planet.png"
+                       WidthRequest="300" HeightRequest="300"
+                       HorizontalOptions="Center" VerticalOptions="End"
+                       TranslationY="320" Opacity="0" IsVisible="False" />
+
+                <Ellipse x:Name="Ping" WidthRequest="90" HeightRequest="90"
+                         StrokeThickness="3" Fill="Transparent"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Opacity="0" IsVisible="False" />
+
+                <Image x:Name="Enemy" Source="enemy.png"
+                       WidthRequest="96" Aspect="AspectFit"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       TranslationY="-320" Opacity="0" IsVisible="False" />
+                <Image x:Name="LaserUp" Source="laser_up.png"
+                       WidthRequest="8" HeightRequest="46"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Opacity="0" IsVisible="False" />
+                <Image x:Name="LaserDown" Source="laser_down.png"
+                       WidthRequest="8" HeightRequest="46"
+                       HorizontalOptions="Center" VerticalOptions="Center"
+                       Opacity="0" IsVisible="False" />
+
+                <Image x:Name="Meteor" Source="meteor.png"
+                       WidthRequest="44" HeightRequest="44"
+                       Opacity="0" IsVisible="False"
+                       HorizontalOptions="Start" VerticalOptions="Start" />
+
+                <!-- ship + engine flame + status accent (anchored low; base offset set in code) -->
+                <Grid x:Name="ShipGroup" HorizontalOptions="Center" VerticalOptions="Center"
+                      WidthRequest="170" HeightRequest="230">
+                    <Image x:Name="Flame" Source="flame.png"
+                           WidthRequest="28" HeightRequest="62"
+                           Rotation="180"
+                           HorizontalOptions="Center" VerticalOptions="Center"
+                           TranslationY="74" Opacity="0" />
+                    <Image x:Name="Ship" Source="{Binding ShipImage}"
+                           WidthRequest="128" Aspect="AspectFit"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Image x:Name="Accent" Source="state_waiting.png"
+                           WidthRequest="54" HeightRequest="54"
+                           HorizontalOptions="Center" VerticalOptions="Start"
+                           TranslationY="4" Opacity="0" IsVisible="False" />
+                </Grid>
+
+                <!-- shield flare when Claude's ship takes a hit -->
+                <Ellipse x:Name="Shield" WidthRequest="150" HeightRequest="150"
+                         Stroke="#38BDF8" StrokeThickness="3" Fill="#2238BDF8"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Opacity="0" IsVisible="False" />
+
+                <!-- explosion: shockwave ring + white core -->
+                <Ellipse x:Name="Burst" WidthRequest="80" HeightRequest="80"
+                         Stroke="#FBBF24" StrokeThickness="4" Fill="Transparent"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Opacity="0" IsVisible="False" />
+                <Ellipse x:Name="Core" WidthRequest="56" HeightRequest="56"
+                         Fill="#FFF3C4"
+                         HorizontalOptions="Center" VerticalOptions="Center"
+                         Opacity="0" IsVisible="False" />
+
+                <!-- state chip -->
+                <Border HorizontalOptions="Start" VerticalOptions="Start" Margin="14"
+                        Padding="10,5" BackgroundColor="#66000000"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 20">
+                    <HorizontalStackLayout Spacing="7">
+                        <Ellipse Fill="{Binding StateColor}" WidthRequest="9" HeightRequest="9" VerticalOptions="Center" />
+                        <Label Text="{Binding StateText}" FontFamily="OpenSansSemibold" FontSize="13" TextColor="#FFFFFF" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ===== Status card ===== -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="16,14">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                <Grid WidthRequest="56" HeightRequest="56" VerticalOptions="Center">
+                    <Ellipse x:Name="StatusPulse" Fill="{Binding StateColor}" Opacity="0.28"
+                             WidthRequest="56" HeightRequest="56" />
+                    <Ellipse Fill="{Binding StateColor}" WidthRequest="46" HeightRequest="46"
+                             HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="{Binding StatusGlyph}" FontSize="22"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label Text="{Binding StateText}" FontFamily="OpenSansSemibold"
+                           FontSize="23" TextColor="{Binding StateColor}" />
+                    <Label Text="{Binding StatusDetail}" Style="{StaticResource Caption}" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- ===== Connections ===== -->
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="CONNECTIONS" Style="{StaticResource SectionTitle}" Margin="0,0,0,6" />
+                <CollectionView ItemsSource="{Binding Transports}" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TransportIndicator">
+                            <Grid ColumnDefinitions="Auto,*,Auto" Padding="0,10" ColumnSpacing="12">
+                                <Ellipse Fill="{Binding Color}" WidthRequest="10" HeightRequest="10" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding Name}" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                                <Label Grid.Column="2" Text="{Binding StatusText}" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

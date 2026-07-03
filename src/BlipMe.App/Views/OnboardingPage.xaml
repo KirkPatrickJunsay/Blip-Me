@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:BlipMe.App.Views"
+             x:Class="BlipMe.App.Views.OnboardingPage"
+             Shell.NavBarIsVisible="False"
+             Title="">
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Padding="0,8,0,24" RowSpacing="8">
+
+        <Button Grid.Row="0" x:Name="SkipButton" Text="Skip"
+                BackgroundColor="Transparent" TextColor="{StaticResource TextSecondary}"
+                HorizontalOptions="End" Margin="0,4,12,0" Clicked="OnFinishClicked" />
+
+        <CarouselView Grid.Row="1" x:Name="Carousel" Loop="False"
+                      IndicatorView="Indicator" PositionChanged="OnPositionChanged">
+            <CarouselView.ItemTemplate>
+                <DataTemplate x:DataType="views:OnboardingSlide">
+                    <VerticalStackLayout Padding="36,10" Spacing="18" VerticalOptions="Center">
+                        <Label Text="{Binding Emoji}" FontSize="72" HorizontalOptions="Center" />
+                        <Label Text="{Binding Title}" Style="{StaticResource Display}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Body}" FontSize="16" TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center" LineHeight="1.35" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <IndicatorView Grid.Row="2" x:Name="Indicator"
+                       HorizontalOptions="Center" Margin="0,4"
+                       IndicatorColor="{StaticResource BorderCol}"
+                       SelectedIndicatorColor="{StaticResource Brand}"
+                       IndicatorSize="8" />
+
+        <Button Grid.Row="3" x:Name="NextButton" Text="Next"
+                Style="{StaticResource PrimaryButton}" Margin="24,4"
+                Clicked="OnNextClicked" />
+    </Grid>
+</ContentPage>

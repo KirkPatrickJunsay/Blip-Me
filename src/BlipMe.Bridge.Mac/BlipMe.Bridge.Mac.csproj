@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Phase 2 Mac BLE bridge — all-.NET (net10.0-macos, AppKit menu-bar agent + CoreBluetooth).
+    BUILD REQUIREMENTS (not yet met on this machine as of 2026-07-03):
+      1. Xcode 26.5   (installed: 26.3 — update via the App Store / developer.apple.com)
+      2. sudo dotnet workload install macos
+    Then:  dotnet build src/BlipMe.Bridge.Mac -c Debug -t:Run
+    This project is intentionally NOT in BlipMe.slnx yet, so the solution keeps building
+    on the current toolchain. Add it with:  dotnet sln BlipMe.slnx add src/BlipMe.Bridge.Mac
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-macos</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SupportedOSPlatformVersion>12.0</SupportedOSPlatformVersion>
+    <ApplicationId>com.codesandchips.claudebridge</ApplicationId>
+    <ApplicationTitle>Claude Bridge</ApplicationTitle>
+    <RootNamespace>BlipMe.Bridge.Mac</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BlipMe.Shared\BlipMe.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

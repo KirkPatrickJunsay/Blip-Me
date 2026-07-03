@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <!-- Blip Me splash mark: indigo signal pulse on the dark app background (Color=#0A0D13). -->
+    <g fill="none" stroke-linecap="round">
+        <circle cx="228" cy="228" r="150" stroke="#6366F1" stroke-width="10" opacity="0.16" />
+        <circle cx="228" cy="228" r="132" stroke="#818CF8" stroke-width="12" opacity="0.34" />
+        <circle cx="228" cy="228" r="92"  stroke="#818CF8" stroke-width="16" opacity="0.60" />
+        <circle cx="228" cy="228" r="54"  stroke="#A5B4FC" stroke-width="19" opacity="0.92" />
+    </g>
+    <circle cx="228" cy="228" r="26" fill="#FFFFFF" />
+</svg>

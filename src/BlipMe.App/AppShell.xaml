@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BlipMe.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:BlipMe.App.Views"
+    Title="Blip Me">
+
+    <TabBar>
+        <ShellContent Title="Home" Icon="tab_home.png"
+                      ContentTemplate="{DataTemplate views:HomePage}" Route="Home" />
+        <ShellContent Title="History" Icon="tab_history.png"
+                      ContentTemplate="{DataTemplate views:HistoryPage}" Route="History" />
+        <ShellContent Title="Connection" Icon="tab_connection.png"
+                      ContentTemplate="{DataTemplate views:SetupPage}" Route="Setup" />
+        <ShellContent Title="Notifications" Icon="tab_notifications.png"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" Route="Settings" />
+    </TabBar>
+
+</Shell>

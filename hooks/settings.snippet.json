@@ -1,0 +1,52 @@
+{
+  "//": "Merge the 'hooks' block into ~/.claude/settings.json. Each command does TWO things:",
+  "//1": "(a) mosquitto_pub  -> existing MQTT pipeline (M5StickC + phone on WiFi). Bare strings kept for M5StickC compatibility.",
+  "//2": "(b) curl 127.0.0.1:17321 -> the Mac BLE bridge (Phase 2/3). Fails harmlessly (|| true) until the bridge app is running.",
+  "//3": "PermissionRequest + Notification add the 'waiting' state for full-lifecycle notifications.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mosquitto_pub -h 127.0.0.1 -t 'claude/kirk/status' -m 'busy' 2>/dev/null || true; curl -s \"http://127.0.0.1:17321/status?state=busy&project=$(basename \"$PWD\")\" >/dev/null 2>&1 || true",
+            "statusMessage": "Notify: busy"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mosquitto_pub -h 127.0.0.1 -t 'claude/kirk/status' -m 'waiting' 2>/dev/null || true; curl -s \"http://127.0.0.1:17321/status?state=waiting&project=$(basename \"$PWD\")\" >/dev/null 2>&1 || true",
+            "statusMessage": "Notify: waiting"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mosquitto_pub -h 127.0.0.1 -t 'claude/kirk/status' -m 'waiting' 2>/dev/null || true; curl -s \"http://127.0.0.1:17321/status?state=waiting&project=$(basename \"$PWD\")\" >/dev/null 2>&1 || true",
+            "statusMessage": "Notify: waiting"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mosquitto_pub -h 127.0.0.1 -t 'claude/kirk/status' -m 'done' 2>/dev/null || true; curl -s \"http://127.0.0.1:17321/status?state=done&project=$(basename \"$PWD\")\" >/dev/null 2>&1 || true",
+            "statusMessage": "Notify: done"
+          }
+        ]
+      }
+    ]
+  }
+}
